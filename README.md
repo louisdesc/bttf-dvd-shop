@@ -16,6 +16,13 @@ La boutique est sur <http://localhost:3000>. En production :
 `npm run build`, puis `npm start`. Aucune clé d'API ni variable
 d'environnement n'est nécessaire.
 
+Avec Docker :
+
+```bash
+docker build -t bttf-dvd-shop .
+docker run -p 3000:3000 bttf-dvd-shop
+```
+
 ## Fonctionnalités
 
 - **Accueil** : la trilogie en promotion, puis les films les plus connus.
