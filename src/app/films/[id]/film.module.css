@@ -1,0 +1,146 @@
+.page {
+  display: grid;
+  gap: 2rem;
+  padding-block: 1.5rem 4.5rem;
+}
+
+.breadcrumb {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.film {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 48rem) {
+  .film {
+    grid-template-columns: minmax(14rem, 2fr) minmax(0, 3fr);
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+@media (min-width: 64rem) {
+  .film {
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+/* On a phone, a poster as wide as the screen would push everything else
+   out of sight. */
+.poster {
+  width: min(100%, 15rem);
+}
+
+@media (min-width: 48rem) {
+  .poster {
+    width: 100%;
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.info {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 42rem;
+}
+
+.heading {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sagaTag {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.original,
+.facts {
+  color: var(--color-muted);
+}
+
+/* The price and the button, in a grey panel. */
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
+
+.price {
+  margin-right: auto;
+  font-weight: 700;
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.priceNote {
+  color: var(--color-muted);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.offer strong {
+  color: var(--color-accent);
+}
+
+.credits div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.625rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.credits div:first-child {
+  padding-top: 0;
+}
+
+.credits dt {
+  color: var(--color-muted);
+}
+
+@media (max-width: 24rem) {
+  .credits div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+}
+
+.summary {
+  display: grid;
+  gap: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.subheading {
+  font-size: 1.375rem;
+}
+
+.source {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.related {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}

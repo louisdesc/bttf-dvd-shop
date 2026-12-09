@@ -1,0 +1,105 @@
+.page {
+  display: grid;
+  gap: 2rem;
+  padding-block: 2rem 4.5rem;
+}
+
+.intro {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+}
+
+.lead {
+  max-width: 40rem;
+  color: var(--color-muted);
+  font-size: 1.0625rem;
+}
+
+/* In a panel, the search on its own line, genre and order side by side,
+   then the button; on a wide screen, all on one line. The panel stays
+   white: on grey, the outline of the fields would be too faint. */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 0.75rem;
+  align-items: end;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+}
+
+.filters > :first-child,
+.filters > :last-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 40rem) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    column-gap: 1rem;
+  }
+
+  .filters > :last-child {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .filters {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .filters > :first-child {
+    grid-column: auto;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.count {
+  color: var(--color-muted);
+}
+
+.didYouMean a {
+  font-weight: 600;
+}
+
+.loading {
+  color: var(--color-muted);
+}
+
+.pagination {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-muted);
+}
+
+.pagination > :last-child {
+  justify-self: end;
+}
+
+/* On a phone, the page number goes above the two buttons. */
+@media (max-width: 30rem) {
+  .pagination {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pageNumber {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+  }
+}

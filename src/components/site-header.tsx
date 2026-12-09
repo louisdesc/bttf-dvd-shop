@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CartButton } from "./cart/cart-button";
+import { HeaderSearch } from "./header-search";
 import styles from "./site-header.module.css";
 
 export function SiteHeader() {
@@ -12,6 +13,7 @@ export function SiteHeader() {
         <nav aria-label="Principale" className={styles.nav}>
           <Link href="/films">Catalogue</Link>
         </nav>
+        <HeaderSearch />
         <CartButton />
       </div>
     </header>
