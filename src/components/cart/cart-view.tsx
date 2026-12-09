@@ -26,7 +26,10 @@ export function CartView() {
       <div className={styles.empty}>
         <div className={styles.emptyText}>
           <p className={styles.emptyTitle}>Votre panier est vide.</p>
-          <p>Choisissez des films dans le catalogue.</p>
+          <p>
+            Choisissez des films dans le catalogue, ou tapez directement une
+            liste de titres.
+          </p>
         </div>
         <Link
           href="/films"

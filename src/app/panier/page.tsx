@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CartView } from "@/components/cart/cart-view";
 import { Checkout } from "@/components/cart/checkout";
+import { ListEntry } from "@/components/cart/list-entry";
 import { PricingRules } from "@/components/pricing-rules";
 import styles from "./cart.module.css";
 
@@ -19,6 +20,7 @@ export default function CartPage() {
           <PricingRules />
         </div>
       </div>
+      <ListEntry />
     </div>
   );
 }
