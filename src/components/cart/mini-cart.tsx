@@ -7,6 +7,7 @@ import { useCart } from "@/cart/use-cart";
 import { PosterThumbnail } from "@/components/poster";
 import { priceCart } from "@/domain/pricing";
 import { formatEuros, formatPercent } from "@/lib/format";
+import { LIST_ENTRY_HREF, ListIcon } from "./list-entry-link";
 import styles from "./mini-cart.module.css";
 
 interface MiniCartProps {
@@ -21,7 +22,8 @@ interface MiniCartProps {
 /**
  * The cart at a glance, under the header's button: a line per film, the total
  * and the way to the cart page, where quantities change and orders are made.
- * Past a few films, the list scrolls.
+ * Past a few films, the list scrolls. A link also opens, on the cart page, the
+ * block that adds films by text: too wide to fit here.
  */
 export function MiniCart({ popoverId, titleId, added }: MiniCartProps) {
   const { items, remove } = useCart();
@@ -84,9 +86,12 @@ export function MiniCart({ popoverId, titleId, added }: MiniCartProps) {
       {items.length === 0 ? (
         <div className={styles.empty}>
           <p>Votre panier est vide.</p>
-          <Link href="/films" className="button button-secondary">
-            Parcourir le catalogue
-          </Link>
+          <div className={styles.actions}>
+            <Link href="/films" className="button button-secondary">
+              Parcourir le catalogue
+            </Link>
+            <ListEntryLink />
+          </div>
         </div>
       ) : (
         <>
@@ -164,13 +169,25 @@ export function MiniCart({ popoverId, titleId, added }: MiniCartProps) {
                 </span>
               </p>
             )}
-            <Link href="/panier" className="button button-primary">
-              Voir le panier
-            </Link>
+            <div className={styles.actions}>
+              <ListEntryLink />
+              <Link href="/panier" className="button button-primary">
+                Voir le panier
+              </Link>
+            </div>
           </div>
         </>
       )}
     </>
+  );
+}
+
+function ListEntryLink() {
+  return (
+    <Link href={LIST_ENTRY_HREF} className="button button-secondary">
+      <ListIcon />
+      Ajouter par texte
+    </Link>
   );
 }
 

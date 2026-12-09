@@ -1,7 +1,10 @@
 "use client";
 
+import { usePathname, useSearchParams } from "next/navigation";
 import {
+  Suspense,
   useEffect,
+  useEffectEvent,
   useId,
   useRef,
   useState,
@@ -21,6 +24,11 @@ import {
 } from "@/domain/pricing";
 import { sagaEpisodeOf } from "@/domain/saga";
 import { formatEuros, formatPercent } from "@/lib/format";
+import {
+  asksForListEntry,
+  ListIcon,
+  withoutListEntryRequest,
+} from "./list-entry-link";
 import styles from "./list-entry.module.css";
 
 /** How long typing must pause before the list is read again. */
@@ -41,6 +49,8 @@ const PLACEHOLDER = [
  *
  * The text stays the single source of the list: picking a suggested title or
  * another film of the same name rewrites the line, and adding reads the text.
+ *
+ * Links elsewhere, such as the mini cart's, open it too: see `LIST_ENTRY_HREF`.
  */
 export function ListEntry() {
   const { items, add } = useCart();
@@ -84,16 +94,26 @@ export function ListEntry() {
     };
   }, [text]);
 
+  // Waits for the element to be rendered: a link opens the block before its
+  // first rendering is done.
   useEffect(() => {
-    if (focusAfterRender.current === "textarea") {
-      textarea.current?.focus();
-    } else if (focusAfterRender.current === "toggle") {
-      toggle.current?.focus();
+    const target =
+      focusAfterRender.current === "textarea"
+        ? textarea.current
+        : focusAfterRender.current === "toggle"
+          ? toggle.current
+          : null;
+    if (target) {
+      target.focus();
+      focusAfterRender.current = null;
     }
-    focusAfterRender.current = null;
   }, [open]);
 
   function show(next: boolean) {
+    if (next && open) {
+      textarea.current?.focus();
+      return;
+    }
     focusAfterRender.current = next ? "textarea" : "toggle";
     setOpen(next);
     if (next) {
@@ -158,9 +178,17 @@ export function ListEntry() {
     </p>
   );
 
+  // In both renderings below, at the same place, so that it stays mounted.
+  const opener = (
+    <Suspense>
+      <OpenWhenAsked onAsk={() => show(true)} />
+    </Suspense>
+  );
+
   if (!open) {
     return (
       <div>
+        {opener}
         <button
           ref={toggle}
           type="button"
@@ -181,6 +209,7 @@ export function ListEntry() {
 
   return (
     <div>
+      {opener}
       <section
         className={styles.panel}
         aria-labelledby={`${id}-title`}
@@ -305,6 +334,28 @@ export function ListEntry() {
       {status}
     </div>
   );
+}
+
+/**
+ * Opens the block when the address asks for it, then takes the request off
+ * the address. Reading the address waits for the browser, hence a component
+ * of its own, in its own Suspense boundary: the rest of the block renders on
+ * the server.
+ */
+function OpenWhenAsked({ onAsk }: { onAsk: () => void }) {
+  const query = useSearchParams();
+  const pathname = usePathname();
+  const ask = useEffectEvent(onAsk);
+
+  useEffect(() => {
+    if (asksForListEntry(query)) {
+      const rest = withoutListEntryRequest(query);
+      history.replaceState(null, "", rest ? `${pathname}?${rest}` : pathname);
+      ask();
+    }
+  }, [query, pathname]);
+
+  return null;
 }
 
 function Line({
@@ -515,23 +566,6 @@ function countOf(lines: RecognizedLine[]): string {
   ]
     .filter(Boolean)
     .join(", ");
-}
-
-function ListIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-    >
-      <path d="M4 6h16M4 11h16M4 16h10" />
-    </svg>
-  );
 }
 
 function CloseIcon() {

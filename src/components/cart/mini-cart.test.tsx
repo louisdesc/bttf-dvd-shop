@@ -62,6 +62,9 @@ describe("MiniCart", () => {
     expect(
       miniCart().getByRole("link", { name: "Parcourir le catalogue" }),
     ).toHaveAttribute("href", "/films");
+    expect(
+      miniCart().getByRole("link", { name: "Ajouter par texte" }),
+    ).toHaveAttribute("href", "/panier?ajout=texte");
   });
 
   it("lists the cart and its total, and leads to the cart page", async () => {
@@ -90,6 +93,9 @@ describe("MiniCart", () => {
     expect(
       miniCart().getByRole("link", { name: "Voir le panier" }),
     ).toHaveAttribute("href", "/panier");
+    expect(
+      miniCart().getByRole("link", { name: "Ajouter par texte" }),
+    ).toHaveAttribute("href", "/panier?ajout=texte");
   });
 
   it("closes its popover with its close button", () => {

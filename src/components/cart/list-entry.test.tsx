@@ -7,6 +7,13 @@ import { ListEntry } from "./list-entry";
 // The Server Action runs here as a plain function, on the real catalogue.
 vi.mock("server-only", () => ({}));
 
+// The address of the cart page, which a link may have given a request.
+const address = vi.hoisted(() => ({ query: new URLSearchParams() }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/panier",
+  useSearchParams: () => address.query,
+}));
+
 function renderEntry() {
   render(<ListEntry />);
   return userEvent.setup();
@@ -36,6 +43,8 @@ const storedCart = () =>
 
 afterEach(() => {
   localStorage.clear();
+  address.query = new URLSearchParams();
+  window.history.replaceState(null, "", "/");
 });
 
 describe("ListEntry", () => {
@@ -194,6 +203,17 @@ describe("ListEntry", () => {
     await user.click(suggestion);
 
     expect(textbox).toHaveValue("Titanic");
+  });
+
+  it("opens when a link asks for it, then takes the request off the address", async () => {
+    window.history.replaceState(null, "", "/panier?ajout=texte");
+    address.query = new URLSearchParams("ajout=texte");
+    renderEntry();
+
+    expect(
+      await screen.findByRole("textbox", { name: "Votre liste de films" }),
+    ).toHaveFocus();
+    expect(window.location.pathname + window.location.search).toBe("/panier");
   });
 
   it("keeps the text when closed and opened again", async () => {

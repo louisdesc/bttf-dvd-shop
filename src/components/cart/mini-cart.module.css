@@ -176,7 +176,19 @@ a.name:hover {
   white-space: nowrap;
 }
 
-.summary :global(.button) {
+/* Side by side when they fit, one under the other when not. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-self: stretch;
+}
+
+.actions > :global(.button) {
+  flex: 1 1 auto;
+}
+
+.summary .actions {
   margin-top: 0.625rem;
 }
 
