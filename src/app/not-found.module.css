@@ -1,0 +1,14 @@
+.page {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding-block: 4rem 6rem;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.page p {
+  color: var(--color-muted);
+}

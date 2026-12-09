@@ -1,0 +1,47 @@
+.sections {
+  display: grid;
+  gap: 3.5rem;
+  padding-block: 3.5rem 4.5rem;
+}
+
+.section {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* The genres as a grid of boxes, each leading to its films. */
+.genres {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr));
+  gap: 0.625rem;
+  padding: 0;
+  list-style: none;
+}
+
+.genre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.genre:hover {
+  border-color: var(--color-field);
+  color: var(--color-text);
+  background: var(--color-surface-sunken);
+}
+
+.genre svg {
+  flex: none;
+  color: var(--color-muted);
+}

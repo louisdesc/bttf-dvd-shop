@@ -1,0 +1,195 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.title {
+  font-size: 1.125rem;
+}
+
+.count {
+  margin-right: auto;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: var(--radius);
+  color: inherit;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--color-surface-sunken);
+}
+
+/* What was just added, said in words; its lines say it with a highlight. */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem 0.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  animation: notice-in 250ms ease-out;
+}
+
+.notice svg {
+  flex: none;
+  color: var(--color-accent);
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* About three lines and a half: past three films, the cut line shows that
+   the list scrolls. */
+.lines {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 11rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.125rem 0.25rem 0.125rem 1rem;
+}
+
+.line[data-added="true"] {
+  animation: added 2s ease-out;
+}
+
+@keyframes added {
+  from,
+  50% {
+    background: var(--color-highlight);
+  }
+}
+
+.thumb {
+  width: 1.75rem;
+}
+
+.name {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.name:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.copies {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.price {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  background: none;
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--color-text);
+  background: var(--color-surface-sunken);
+}
+
+.summary {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.totalAmount {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+/* Under the total, what the saga's discount took off it. */
+.discount {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.discountAmount {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.summary :global(.button) {
+  margin-top: 0.625rem;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1rem;
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    animation: none;
+  }
+}

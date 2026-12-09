@@ -5,4 +5,7 @@ export default defineConfig({
     // Resolve the "@/" import alias declared in tsconfig.json.
     tsconfigPaths: true,
   },
+  test: {
+    setupFiles: ["./vitest.setup.ts"],
+  },
 });
