@@ -48,13 +48,46 @@
   text-decoration: underline;
 }
 
-/* On the narrowest phones, the three items still fit on one line. */
-@media (max-width: 23rem) {
+/* The source code, as an icon, next to the cart. */
+.source {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -1rem;
+  border-radius: var(--radius);
+  color: var(--color-text);
+}
+
+.source:hover {
+  color: var(--color-text);
+  background: var(--color-surface-sunken);
+}
+
+.source svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/* On a phone, the items close up. On the narrowest ones, the icon gives way
+   so that the brand, the navigation and the cart still fit on one line. */
+@media (max-width: 30rem) {
   .inner {
     gap: 0.75rem;
   }
 
+  .source {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 23rem) {
   .brand {
     font-size: 1.125rem;
+  }
+
+  .source {
+    display: none;
   }
 }
