@@ -1,0 +1,45 @@
+.rules {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.heading {
+  font-size: 1.25rem;
+}
+
+/* Each price in a small grey box: what it is for, then the amount. */
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.row {
+  display: flex;
+  flex: 1 1 13.75rem;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+
+.row dt {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.row dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.discount dd {
+  color: var(--color-accent);
+}
+
+.note {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
